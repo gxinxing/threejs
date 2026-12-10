@@ -1,2 +1,2 @@
-# THREE RADAR
-Independent Three.js ecosystem news radar, not affiliated with Three.js. This is a standalone static cloud preview inspired by AIHOT, not a migration of its database/API/worker. Sources: official GitHub release metadata, Three.js Forum and Codrops RSS, GitHub topic search. Deterministic ranking, not AI-generated. GitHub Pages HTTPS; no paid services. Sponsorship placeholder only: commercial activation requires appropriate hosting and sponsor terms.
+# Three.js — 独立社区精选
+Independent Three.js ecosystem news and visual cases, not affiliated with Three.js. This is a standalone static cloud preview inspired by AIHOT, not a migration of its database/API/worker. Sources: official GitHub release metadata, Three.js Forum and Codrops RSS, GitHub topic search. Deterministic ranking, not AI-generated. GitHub Pages HTTPS; no paid services. Sponsorship placeholder only: commercial activation requires appropriate hosting and sponsor terms.

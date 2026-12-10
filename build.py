@@ -9,6 +9,7 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 import seo
+import visual
 
 SOURCES = [
  ("Three.js", "mrdoob/three.js"), ("React Three Fiber", "pmndrs/react-three-fiber"),
@@ -30,7 +31,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 OPENER=urllib.request.build_opener(NoRedirect())
 def get(url):
-    h={"User-Agent":"ThreeRadar/1.0 (public news metadata)","Accept":"application/json" if url.startswith("https://api.github.com/") else "application/rss+xml"}
+    h={"User-Agent":"ThreeJsCommunity/1.0 (public news metadata)","Accept":"application/json" if url.startswith("https://api.github.com/") else "application/rss+xml"}
     if url.startswith("https://api.github.com/") and os.getenv("GH_TOKEN"): h["Authorization"]="Bearer "+os.environ["GH_TOKEN"]
     with OPENER.open(urllib.request.Request(url,headers=h),timeout=12) as r:
         b=r.read(3000001)
@@ -68,10 +69,8 @@ def collect():
     return sorted(items.values(),key=lambda r:r["date"],reverse=True),failed
 
 def render(items,failed):
-    now=dt.datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC")
-    rows="".join(f'<article><div class="meta">{safe(r["category"])} / {safe(r["source"])} <time>{safe(r["date"][:10])}</time></div><a href="{safe(r["url"])}" rel="noopener noreferrer">{safe(r["title"])} <span aria-hidden="true">↗</span></a></article>' for r in items[:80] if url_ok(r["url"]))
-    if not rows: rows='<p>暂未取得资讯。请稍后查看下一轮更新。</p>'
-    return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer">{seo.head(seo.TITLE,seo.DESCRIPTION,"")}<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css"></head><body><main><header><img src="logo.svg" alt="" width="52" height="52"><div><b>THREE RADAR · 三维雷达</b><small>INDEPENDENT WEB GRAPHICS INTELLIGENCE</small></div><span class="edition">VOL. 01 / BETA</span></header>{seo.nav()}<section class="hero"><p class="kicker">SIGNAL / 001</p><h1>Three.js 热点<br>与开源项目<span>.</span></h1><p>独立三维图形资讯雷达：版本更新、WebGPU、创意编程与 GitHub 案例。</p><div class="stamp">更新 {safe(now)} · {len(items)} 条信号 · {len(failed)} 个采集失败</div></section><aside aria-label="赞助预留位"><div><small>SPONSOR / 01 · 广告位预留</small><strong>为实时图形创作者留一个位置。</strong><p>此处仅为赞助展示预留，未接入广告网络、追踪脚本或付款流程。</p></div><span class="outline">COMING SOON</span></aside><section><h2>Three.js 最新资讯 <span>LIVE FEED</span></h2>{rows}</section><footer>独立社区资讯预览 · 非 Three.js 官方站点 · 标题与来源链接，不转载全文。<br>按来源发布时间或项目更新时间排序（非 AI 热度评分）。<br>采集失败：{safe("、".join(failed) or "无")}<br><a href="https://github.com/gxinxing/three-radar">源代码 / GitHub</a></footer></main></body></html>'''
+    return visual.home(items,failed,url_ok)
+
 def main():
     items,failed=collect()
     if not items: raise SystemExit("All feeds empty; refuse publishing an empty update")
@@ -80,5 +79,6 @@ def main():
     for f in ["logo.svg","style.css"]: shutil.copyfile(f,dest/f)
     (dest/".nojekyll").touch()
     seo.write_pages(dest,items,failed,url_ok)
+    visual.write(dest,items,failed,url_ok)
     print(f"Published {len(items)} metadata records; failed sources: {failed}")
 if __name__=="__main__": main()

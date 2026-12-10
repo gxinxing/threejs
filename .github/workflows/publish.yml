@@ -1,4 +1,4 @@
-name: Publish radar
+name: Publish Three.js
 on:
   push:
     branches: [main]

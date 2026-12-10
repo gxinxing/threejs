@@ -16,7 +16,7 @@ class SeoTests(unittest.TestCase):
             seo.write_pages(dest,[dict(title="<script>alert(1)</script>",url="https://github.com/mrdoob/three.js",source="Three.js",category="引擎 / 工具",date="2026-12-10T00:00:00+00:00")],["<script>"],url_ok)
             root=ElementTree.parse(dest/"sitemap.xml")
             locs=[n.text for n in root.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
-            self.assertEqual(len(locs),6)
+            self.assertEqual(len(locs),9)
             for slug in [*seo.GUIDES,"about"]:
                 p=(dest/slug/"index.html").read_text()
                 self.assertIn('rel="canonical" href="'+seo.BASE+slug+'/"',p)
