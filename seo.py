@@ -6,6 +6,11 @@ BASE = "https://gxinxing.github.io/threejs/"
 BRAND = "Three.js"
 TITLE = BRAND + " — Three.js 热点、开源项目与 WebGPU 案例"
 DESCRIPTION = "独立 Three.js 资讯精选：追踪官方版本、GitHub 开源项目、WebGPU 与 TSL、创意编程和实时三维案例。提供原始出处，每15分钟尝试更新。"
+NAV_GROUPS = [
+    ("内容",[("精选","","◈"),("全部动态","all/","≡"),("视觉案例","showcase/","▣"),("社交与设计","social/","◎"),("专题","topics/","⌘")]),
+    ("开发方向",[("引擎版本","threejs-releases/","↗"),("开源项目","threejs-open-source/","◇"),("WebGPU / TSL","webgpu-tsl/","△"),("Shader / 创意编程","threejs-creative-coding/","✳")]),
+    ("站点",[("关于与信源","about/","ⓘ")]),
+]
 GUIDES = {
     "threejs-releases": {
         "title": "Three.js 最新版本与更新日志",
@@ -53,7 +58,7 @@ def head(title, desc, path):
     return f'<title>{escape(title)}</title><meta name="description" content="{escape(desc,quote=True)}"><link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:title" content="{escape(title,quote=True)}"><meta property="og:description" content="{escape(desc,quote=True)}"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="{BRAND}"><meta name="robots" content="index,follow,max-snippet:-1">'
 def page(title,desc,path,body):
     import visual
-    return visual.shell(title+" | "+BRAND,desc,path,'<div class="heading"><h1>'+escape(title)+'</h1></div><p class="intro">'+escape(desc)+'</p>'+body,"专题")
+    return visual.shell(title+" | "+BRAND,desc,path,'<div class="heading"><h1>'+escape(title)+'</h1></div><p class="intro">'+escape(desc)+'</p>'+body)
 
 def write_pages(dest,items,failed,url_ok):
     for slug,g in GUIDES.items():
@@ -70,6 +75,6 @@ def write_pages(dest,items,failed,url_ok):
     (dest/"about").mkdir(exist_ok=True)
     (dest/"about"/"index.html").write_text(page("关于 Three.js","本站是独立的 Three.js 与浏览器实时图形资讯索引，为设计师和开发者提供原始出处。","about/",about),encoding="utf-8")
     root=Element("urlset",xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
-    for path in ["",*[k+"/" for k in GUIDES],"about/","all/","showcase/","topics/","social/"]:
+    for path in (url for _, entries in NAV_GROUPS for _, url, _ in entries):
         SubElement(SubElement(root,"url"),"loc").text=BASE+path
     (dest/"sitemap.xml").write_bytes(tostring(root,encoding="utf-8",xml_declaration=True))
