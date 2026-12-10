@@ -1,5 +1,4 @@
 import datetime as dt
-import html
 import json
 import os
 import pathlib
@@ -25,7 +24,6 @@ def url_ok(u):
         p=urllib.parse.urlsplit(u)
         return p.scheme=="https" and p.netloc in {"github.com","discourse.threejs.org","tympanus.net","news.ycombinator.com","www.youtube.com"} and len(u)<=2048 and not any(ord(c)<=32 or ord(c)==127 or c==chr(92) for c in u)
     except (ValueError, TypeError): return False
-def safe(s): return html.escape(str(s),quote=True)
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         return None

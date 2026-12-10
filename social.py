@@ -52,9 +52,8 @@ def collect(get,add,failed):
     except Exception: failed.append("YouTube · Bruno Simon")
 def section(items,full=False):
     entries=curated()
-    n=12 if full else 4
     rows=[]
-    for r in entries[:n if not full else 100]:
+    for r in entries[:100 if full else 4]:
         day=("发布 "+r["published"]+" · " if "published" in r else "原始发布时间未核实 · ")+"发现 "+r["discovered"]
         rows.append(f'<article class="feedcard socialcard"><div class="meta"><b>{escape(r["platform"])}</b><span>{escape(day)}</span></div><h3><a href="{escape(r["url"],quote=True)}" rel="noopener noreferrer">{escape(r["title"])}</a></h3><p>{escape(r["description"])}</p><a class="source" href="{escape(r["url"],quote=True)}" rel="noopener noreferrer">查看原帖 / 原作 ↗</a></article>')
     videos=[r for r in items if r["category"]=="视频" and valid_link("YouTube",r["url"])]

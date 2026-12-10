@@ -1,6 +1,5 @@
 """Editorial search landing pages; no model-generated keyword pages."""
 from html import escape
-from pathlib import Path
 from xml.etree.ElementTree import Element, SubElement, tostring
 
 BASE = "https://gxinxing.github.io/threejs/"
@@ -49,11 +48,6 @@ GUIDES = {
         "match": lambda r: r["category"]=="社区 / 作品",
     },
 }
-def nav():
-    links = ['<a href="'+BASE+'">首页</a>']
-    links.extend('<a href="'+BASE+k+'/">'+escape(v["title"])+'</a>' for k,v in GUIDES.items())
-    links.append('<a href="'+BASE+'about/">关于与信源</a>')
-    return '<nav aria-label="专题导航">'+''.join(links)+'</nav>'
 def head(title, desc, path):
     canonical=BASE+path
     return f'<title>{escape(title)}</title><meta name="description" content="{escape(desc,quote=True)}"><link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:title" content="{escape(title,quote=True)}"><meta property="og:description" content="{escape(desc,quote=True)}"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="{BRAND}"><meta name="robots" content="index,follow,max-snippet:-1">'
