@@ -6,7 +6,7 @@ from xml.etree.ElementTree import Element, SubElement, tostring
 BASE = "https://gxinxing.github.io/threejs/"
 BRAND = "Three.js"
 TITLE = BRAND + " — Three.js 热点、开源项目与 WebGPU 案例"
-DESCRIPTION = "独立 Three.js 资讯精选：追踪官方版本、GitHub 开源项目、WebGPU 与 TSL、创意编程和实时三维案例。提供原始出处，每六小时尝试更新。"
+DESCRIPTION = "独立 Three.js 资讯精选：追踪官方版本、GitHub 开源项目、WebGPU 与 TSL、创意编程和实时三维案例。提供原始出处，每15分钟尝试更新。"
 GUIDES = {
     "threejs-releases": {
         "title": "Three.js 最新版本与更新日志",
@@ -72,10 +72,10 @@ def write_pages(dest,items,failed,url_ok):
         path=dest/slug
         path.mkdir(exist_ok=True)
         (path/"index.html").write_text(page(g["title"],g["intro"],slug+"/",body),encoding="utf-8")
-    about='<section><h2>编辑与更新原则</h2><p>本站使用公开 API 与 RSS 采集标题、仓库描述、来源和日期。定时工作流每六小时尝试更新，不保证所有来源实时可用。当前版本不使用 AI 摘要、热度评分或第三方广告脚本，不转载全文。</p><p>项目发现依据 GitHub threejs 主题及星数门槛，不构成推荐、许可证核验或可运行性保证。资讯原文及版权归原作者。</p></section><section><h2>信源与反馈</h2><p>主要来源为 Three.js 及生态工具的官方 GitHub Releases、Three.js Forum 和 Codrops RSS。欢迎在 <a href="https://github.com/gxinxing/threejs/issues">GitHub Issues</a> 提交纠错、信源建议或版权反馈。</p><p>本轮采集失败：'+escape("、".join(failed) or "无")+'</p></section>'
+    about='<section><h2>编辑与更新原则</h2><p>本站使用公开 API 与 RSS 采集标题、仓库描述、来源和日期。定时工作流每15分钟尝试更新，不保证所有来源实时可用。当前版本不使用 AI 摘要、热度评分或第三方广告脚本，不转载全文。</p><p>项目发现依据 GitHub threejs 主题及星数门槛，不构成推荐、许可证核验或可运行性保证。资讯原文及版权归原作者。</p></section><section><h2>信源与反馈</h2><p>主要来源为 Three.js 及生态工具的官方 GitHub Releases、Three.js Forum 和 Codrops RSS。欢迎在 <a href="https://github.com/gxinxing/threejs/issues">GitHub Issues</a> 提交纠错、信源建议或版权反馈。</p><p>本轮采集失败：'+escape("、".join(failed) or "无")+'</p></section>'
     (dest/"about").mkdir(exist_ok=True)
     (dest/"about"/"index.html").write_text(page("关于 Three.js","本站是独立的 Three.js 与浏览器实时图形资讯索引，为设计师和开发者提供原始出处。","about/",about),encoding="utf-8")
     root=Element("urlset",xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
-    for path in ["",*[k+"/" for k in GUIDES],"about/","all/","showcase/","topics/"]:
+    for path in ["",*[k+"/" for k in GUIDES],"about/","all/","showcase/","topics/","social/"]:
         SubElement(SubElement(root,"url"),"loc").text=BASE+path
     (dest/"sitemap.xml").write_bytes(tostring(root,encoding="utf-8",xml_declaration=True))

@@ -1,0 +1,6 @@
+[
+  {"platform":"Behance","title":"CyberFactory — 交互式 3D Logo 制造","url":"https://www.behance.net/gallery/255287451/CyberFactory-Interactive-3D-Logo-Manufacturing","description":"Three.js / WebGL 浏览器交互式标志制造演示，可调整文字、灯光和动画。","discovered":"2026-12-10"},
+  {"platform":"Behance","title":"HALATION — 交互式档案与数据系统","url":"https://www.behance.net/gallery/254706455/HALATION-Interactive-Archive-Data-System","description":"结合品牌识别、UX、数据可视化与 Three.js / WebGL 的交互式观测站概念。","discovered":"2026-12-10"},
+  {"platform":"Behance","title":"Burj Khalifa — 沉浸式三维网站设计","url":"https://www.behance.net/gallery/249774735/Burj-Khalifa-Immersive-3D-Web-Design-Concept","description":"结合 Three.js、Spark.js 和 3D Gaussian Splatting 的建筑展示。","discovered":"2026-12-10"},
+  {"platform":"YouTube","title":"Bruno Simon — 三维作品集开发日志","url":"https://www.youtube.com/watch?v=OBZtVz6IM18","description":"Three.js 场景、物理系统与项目工程结构的开发过程。","published":"2024-10-31","discovered":"2026-12-10"}
+]

@@ -4,6 +4,7 @@ from pathlib import Path
 from collections import defaultdict
 import datetime as dt
 import seo
+import social
 
 CASES = [
  ("webgl_shaders_ocean","海洋着色器","WebGL · 水面 / 反射","利用着色器与环境反射表现动态海面。适合研究产品级水体视觉。"),
@@ -15,8 +16,8 @@ CASES = [
 ]
 def shell(title,desc,path,body,active="精选"):
     base=seo.BASE
-    groups=[("内容",[("精选",""),("全部动态","all/"),("视觉案例","showcase/"),("专题","topics/")]),("开发方向",[("引擎版本","threejs-releases/"),("开源项目","threejs-open-source/"),("WebGPU / TSL","webgpu-tsl/"),("Shader / 创意编程","threejs-creative-coding/")]),("站点",[("关于与信源","about/")])]
-    icons=["◈","≡","▣","⌘","↗","◇","△","✳","ⓘ"]
+    groups=[("内容",[("精选",""),("全部动态","all/"),("视觉案例","showcase/"),("社交与设计","social/"),("专题","topics/")]),("开发方向",[("引擎版本","threejs-releases/"),("开源项目","threejs-open-source/"),("WebGPU / TSL","webgpu-tsl/"),("Shader / 创意编程","threejs-creative-coding/")]),("站点",[("关于与信源","about/")])]
+    icons=["◈","≡","▣","◎","⌘","↗","◇","△","✳","ⓘ"]
     i=0; nav=""
     for group,entries in groups:
         nav+='<div class="navgroup"><span>'+e(group)+'</span>'
@@ -59,13 +60,14 @@ def home(items,failed,url_ok,all_items=False):
     header='<div class="heading"><div><h1>'+('全部 Three.js 动态' if all_items else '精选')+'</h1><p>Three.js 热点、开源项目与 WebGPU 创意案例</p></div><small>更新 '+e(now)+' · '+str(len(clean))+' 条信号</small></div>'+nav
     ad='<section class="sponsor" aria-label="赞助预留位"><span>赞助 / 01 · 广告位预留</span><b>为实时图形创作者留一个位置</b><small>未接入追踪脚本或付款流程</small></section>'
     search='<div class="searchbar"><label for="filter">搜索当前动态</label><input id="filter" type="search" placeholder="搜索 Three.js、WebGPU、项目名称…" maxlength="100"><span id="resultcount" aria-live="polite"></span></div>'
-    content=header+(top+galleries()+ad if not all_items else "")+search+rows(clean[:80])
+    content=header+(top+galleries()+social.section(clean).replace('href="social/"','href="'+seo.BASE+'social/"')+ad if not all_items else "")+search+rows(clean[:80])
     content+='<p class="notice">采集失败：'+e("、".join(failed) or "无")+' · 按来源时间排序，未做 AI 评分。</p>'
     return shell(seo.TITLE if not all_items else "全部 Three.js 动态 | Three.js",seo.DESCRIPTION,"all/" if all_items else "",content,"全部动态" if all_items else "精选")
 def write(dest,items,failed,url_ok):
     for path,title,body,active in [
       ("all/","全部 Three.js 动态",None,"全部动态"),
       ("showcase/","Three.js 视觉案例与交互 Demo",'<div class="heading"><h1>视觉案例</h1></div>'+galleries(True),"视觉案例"),
+      ("social/","Three.js 社交与设计发现",'<div class="heading"><h1>社交与设计发现</h1></div>'+social.section(items,True).replace('href="social/"','href="'+seo.BASE+'social/"'),"社交与设计"),
       ("topics/","Three.js 热点专题",'<div class="heading"><h1>主题</h1></div><div class="topicgrid">'+''.join(f'<a href="{seo.BASE+slug}/"><h2>{e(g["title"])}</h2><p>{e(g["intro"])}</p></a>' for slug,g in seo.GUIDES.items())+'</div>',"专题")]:
         folder=dest/path;folder.mkdir(exist_ok=True)
         (folder/"index.html").write_text(home(items,failed,url_ok,True) if body is None else shell(title,seo.DESCRIPTION,path,body,active),encoding="utf-8")

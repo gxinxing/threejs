@@ -10,6 +10,7 @@ import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 import seo
 import visual
+import social
 
 SOURCES = [
  ("Three.js", "mrdoob/three.js"), ("React Three Fiber", "pmndrs/react-three-fiber"),
@@ -22,7 +23,7 @@ UTC = dt.timezone.utc
 def url_ok(u):
     try:
         p=urllib.parse.urlsplit(u)
-        return p.scheme=="https" and p.netloc in {"github.com","discourse.threejs.org","tympanus.net"} and len(u)<=2048 and not any(ord(c)<=32 or ord(c)==127 or c==chr(92) for c in u)
+        return p.scheme=="https" and p.netloc in {"github.com","discourse.threejs.org","tympanus.net","news.ycombinator.com","www.youtube.com"} and len(u)<=2048 and not any(ord(c)<=32 or ord(c)==127 or c==chr(92) for c in u)
     except (ValueError, TypeError): return False
 def safe(s): return html.escape(str(s),quote=True)
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -65,6 +66,7 @@ def collect():
         for r in json.loads(get("https://api.github.com/search/repositories?"+query))["items"]:
             add(r["full_name"]+" · "+(r["description"] or ""),r["html_url"],"GitHub · 更新","开源项目",r["updated_at"])
     except Exception: failed.append("GitHub topic search")
+    social.collect(get,add,failed)
     items={r["url"]:r for r in out}
     return sorted(items.values(),key=lambda r:r["date"],reverse=True),failed
 
